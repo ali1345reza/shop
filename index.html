@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فروشگاه خانگی ایلیا</title>
+<style>
+body { font-family: Tahoma,sans-serif; background:#fff8f0; color:#4b3a2f; margin:0; padding:0; }
+header { background:#f4e1d2; padding:20px; text-align:center; border-bottom:3px solid #e6b77e; }
+header h1 { margin:0; font-size:2.2em; color:#b35f26; }
+nav { text-align:center; margin-top:10px; }
+nav a { margin:0 10px; text-decoration:none; color:#b35f26; font-weight:bold; }
+#searchBar { width:90%; max-width:400px; padding:8px; margin:10px auto; display:block; border:1px solid #e6b77e; border-radius:5px; }
+.filter { text-align:center; margin:10px 0; }
+.filter button { margin:0 5px; padding:5px 10px; border:none; border-radius:5px; background:#b35f26; color:white; cursor:pointer; }
+.filter button:hover { background:#e6b77e; color:#4b3a2f; }
+.products { display:flex; flex-wrap:wrap; justify-content:center; padding:20px; }
+.product { background:#fff3e0; border:2px solid #e6b77e; border-radius:10px; margin:15px; padding:15px; width:280px; text-align:center; transition: transform 0.2s; }
+.product:hover { transform: scale(1.03); }
+.product img { width:100%; border-radius:8px; }
+.product h3 { margin:10px 0 5px 0; color:#b35f26; }
+.product p { font-size:0.9em; color:#4b3a2f; min-height:40px; }
+.product-controls { display:flex; justify-content:center; align-items:center; margin:5px 0; }
+.product-controls button { width:30px; height:30px; margin:0 5px; font-size:18px; cursor:pointer; border:none; border-radius:5px; background:#b35f26; color:white; }
+.product-controls button:hover { background:#e6b77e; color:#4b3a2f; }
+.product-controls input { width:50px; text-align:center; border:1px solid #e6b77e; border-radius:5px; }
+#cart { padding:20px; text-align:center; max-width:750px; margin:auto; }
+#cart table { width:100%; border-collapse:collapse; margin-bottom:15px; }
+#cart th, #cart td { border:1px solid #e6b77e; padding:8px; text-align:center; }
+#checkout { padding:10px 20px; background:#b35f26; color:white; border:none; border-radius:5px; cursor:pointer; font-size:1em; transition:0.2s; }
+#checkout:hover { background:#e6b77e; color:#4b3a2f; }
+.remove-btn { cursor:pointer; color:red; font-weight:bold; }
+@media(max-width:600px){.products{flex-direction:column; align-items:center;}.product{width:90%;}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>فروشگاه محصولات خانگی ایلیا</h1>
+<input type="text" id="searchBar" placeholder="جستجوی محصول..." onkeyup="searchProduct()">
+<div class="filter">
+<button onclick="filterCategory('all')">همه</button>
+<button onclick="filterCategory('پیاز')">پیاز داغ</button>
+<button onclick="filterCategory('سیر')">سیر داغ</button>
+<button onclick="filterCategory('ترشی')">ترشی</button>
+</div>
+</header>
+
+<section id="products" class="products">
+<div class="product" data-name="پیاز داغ" data-price="20000" data-category="پیاز">
+<img src="https://i.imgur.com/7yK4T1H.jpg" alt="پیاز داغ خانگی">
+<h3>پیاز داغ خانگی</h3>
+<p>پیاز داغ طلایی و ترد، بدون مواد نگهدارنده.</p>
+<div class="product-controls">
+<button onclick="changeQty('پیاز داغ', -1)">-</button>
+<input type="number" value="1" min="1" id="qty_پیاز داغ">
+<button onclick="changeQty('پیاز داغ', 1)">+</button>
+</div>
+<button onclick="addToCart('پیاز داغ')">افزودن به سبد خرید</button>
+</div>
+
+<div class="product" data-name="سیر داغ" data-price="25000" data-category="سیر">
+<img src="https://i.imgur.com/MCXxWwG.jpg" alt="سیر داغ خانگی">
+<h3>سیر داغ خانگی</h3>
+<p>سیر داغ خوش‌عطر و ترد، کاملاً طبیعی.</p>
+<div class="product-controls">
+<button onclick="changeQty('سیر داغ', -1)">-</button>
+<input type="number" value="1" min="1" id="qty_سیر داغ">
+<button onclick="changeQty('سیر داغ', 1)">+</button>
+</div>
+<button onclick="addToCart('سیر داغ')">افزودن به سبد خرید</button>
+</div>
+
+<div class="product" data-name="ترشی" data-price="30000" data-category="ترشی">
+<img src="https://i.imgur.com/F0VfJvL.jpg" alt="ترشی خانگی">
+<h3>ترشی خانگی</h3>
+<p>ترشی‌های سنتی با طعم خانگی و تازه.</p>
+<div class="product-controls">
+<button onclick="changeQty('ترشی', -1)">-</button>
+<input type="number" value="1" min="1" id="qty_ترشی">
+<button onclick="changeQty('ترشی', 1)">+</button>
+</div>
+<button onclick="addToCart('ترشی')">افزودن به سبد خرید</button>
+</div>
+</section>
+
+<section id="cart">
+<h2>سبد خرید شما</h2>
+<table>
+<thead>
+<tr>
+<th>محصول</th><th>تعداد</th><th>قیمت واحد</th><th>جمع</th><th>حذف</th>
+</tr>
+</thead>
+<tbody id="cartItems"></tbody>
+</table>
+<p id="total"></p>
+<button id="checkout" style="display:none;" onclick="checkout()">پرداخت</button>
+</section>
+
+<section id="about" style="padding:20px; text-align:center;">
+<h2 style="color:#b35f26;">درباره ما</h2>
+<p style="max-width:600px;margin:auto;">ما محصولات خانگی طبیعی و خوشمزه درست می‌کنیم تا طعم واقعی خانه و سنت را به شما هدیه دهیم. تمامی محصولات بدون مواد نگهدارنده و با عشق تهیه می‌شوند.</p>
+</section>
+
+<section id="contact" style="padding:20px; text-align:center;">
+<h2 style="color:#b35f26;">تماس با ما</h2>
+<p>واتساپ: <a href="https://wa.me/989935096481" target="_blank">09935096481</a></p>
+<p>اینستاگرام: <a href="https://instagram.com/" target="_blank">@iliya121404</a></p>
+<p>ایمیل: info@homeproducts.com</p>
+</section>
+
+<footer>
+<p>© 2025 فروشگاه خانگی حرفه‌ای. همه حقوق محفوظ است.</p>
+</footer>
+
+<script>
+let cart = [];
+
+function searchProduct(){
+  let filter = document.getElementById('searchBar').value.toLowerCase();
+  Array.from(document.getElementsByClassName('product')).forEach(p=>{
+    let name = p.dataset.name.toLowerCase();
+    p.style.display = name.includes(filter)?'block':'none';
+  });
+}
+
+function filterCategory(cat){
+  Array.from(document.getElementsByClassName('product')).forEach(p=>{
+    p.style.display = (cat==='all' || p.dataset.category===cat)?'block':'none';
+  });
+}
+
+function changeQty(name, delta){
+  let input = document.getElementById('qty_' + name);
+  let val = parseInt(input.value) + delta;
+  if(val<1) val=1;
+  input.value = val;
+}
+
+function addToCart(name){
+  let input = document.getElementById('qty_' + name);
+  let qty = parseInt(input.value);
+  let productDiv = Array.from(document.getElementsByClassName('product')).find(p=>p.dataset.name===name);
+  let price = parseInt(productDiv.dataset.price);
+  let item = cart.find(i=>i.name===name);
+  if(item) item.qty += qty;
+  else cart.push({name, price, qty});
+  renderCart();
+}
+
+function removeItem(name){
+  cart = cart.filter(i=>i.name!==name);
+  renderCart();
+}
+
+function renderCart(){
+  let cartItems = document.getElementById('cartItems');
+  cartItems.innerHTML = '';
+  let totalPrice = 0;
+  cart.forEach(item=>{
+    let subtotal = item.price*item.qty;
+    if(item.qty>=5) subtotal *= 0.9;
+    totalPrice += subtotal;
+    let row = document.createElement('tr');
+    row.innerHTML = `<td>${item.name}</td>
+                     <td>${item.qty}</td>
+                     <td>${item.price}</td>
+                     <td>${subtotal}</td>
+                     <td><span class="remove-btn" onclick="removeItem('${item.name}')">✖</span></td>`;
+    cartItems.appendChild(row);
+  });
+  document.getElementById('total').textContent = `جمع کل: ${totalPrice} تومان`;
+  document.getElementById('checkout').style.display = cart.length>0?'inline-block':'none';
+}
+
+function checkout(){
+  let msg = 'سلام، می‌خوام این محصولات رو سفارش بدم:\n';
+  cart.forEach(item=>{
+    let subtotal = item.price*item.qty;
+    if(item.qty>=5) subtotal *= 0.9;
+    msg += `${item.name} - تعداد: ${item.qty} - جمع: ${subtotal} تومان\n`;
+  });
+  msg += `جمع کل نهایی: ${cart.reduce((sum,i)=>i.qty>=5?sum+i.price*i.qty*0.9:sum+i.price*i.qty,0)} تومان`;
+  let waLink = `https://wa.me/989935096481?text=${encodeURIComponent(msg)}`;
+  window.open(waLink,'_blank');
+}
+</script>
+
+</body>
+</html
